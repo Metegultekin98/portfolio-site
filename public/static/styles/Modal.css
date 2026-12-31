@@ -1,0 +1,72 @@
+.modal-animation-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(0, 0);
+    width: 100%;
+    height: 100%;
+    z-index: 11;
+}
+
+.modal-animation-wrapper.open {
+    animation-name: modal-open;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-duration: 600ms;
+    animation-fill-mode: forwards;
+}
+
+.modal-left-curtain.open, .modal-right-curtain.open {
+    animation-name: modal-open;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    animation-duration: 300ms;
+    animation-delay: 300ms;
+    animation-fill-mode: forwards;
+}
+
+.modal-animation-wrapper.close {
+    animation: modal-close 0.3s ease forwards;
+}
+
+@keyframes modal-open {
+    0% {
+        position: absolute;
+        z-index: 11;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        transform: translate(0, 0);
+        background-color: rgba(0, 0, 0, 0);
+    }
+    50% {
+        position: fixed;
+        z-index: 30;
+        width: 10vh;
+        height: 10vh;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: rgba(0, 0, 0, 1);
+    }
+    75% {
+        position: fixed;
+        z-index: 30;
+        width: 10vh;
+        height: 50vh;
+    }
+    100% {
+        position: fixed;
+        z-index: 30;
+        width: 50vw;
+        height: 50vh;
+    }
+}
+
+@keyframes curtain-open {
+    0% {
+       width: 50%;
+    }
+    100% {
+        width: 0;
+    }
+}
