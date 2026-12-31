@@ -1,46 +1,70 @@
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import portrait from "../../public/images/me.png";
+import CrtText from "../CrtText";
+import Name from "../Name";
 
 export default function AboutMe() {
-  const [height, setHeight] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setHeight(ref.current?.clientHeight || 0);
-  }, [setHeight]);
-
   return (
-    <div
-      ref={ref}
-      key={height}
-      className="flex px-10 items-center gap-x-5 justify-center"
-      style={{ marginTop: `calc(50vh - ((${height}px / 2) + 3rem))` }}
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      className="flex min-h-screen flex-col items-center justify-center gap-10 pb-12 pt-24 lg:flex-row lg:gap-14"
     >
       <Image
-        src="/images/me.png"
-        alt="me"
-        width={0}
-        height={0}
-        sizes="100vw"
-        className="overflow-hidden rounded-full min-w-min w-60 h-60 object-cover object-top opacity-75"
+        src={portrait}
+        alt="Neon illustration of Mete from behind, wearing a quilted jacket with a gold scorpion on the back"
+        sizes="(min-width: 768px) 20rem, 14rem"
+        placeholder="blur"
+        preload
+        className="portrait h-56 w-56 shrink-0 rounded-full md:h-80 md:w-80"
       />
       <div>
-        <h2 className="text-xl mb-4">About Me</h2>
-        <p className="text-xs">
-          Hey there! I’m a software developer who loves building fast, sleek,
-          and intuitive applications. Whether it’s crafting dynamic UIs with
-          React and Vue, optimizing backend systems with .NET and Express.js, or
-          fine-tuning mobile apps with React Native—I thrive on solving complex
-          problems and creating smooth digital experiences.
-        </p>
-        <p className="text-xs mt-2">
-          When I’m not coding, you’ll probably find me lifting weights, jamming
-          on my guitar, or digging through vinyl records for the perfect sound.
-          I have a soft spot for retro aesthetics, cyberpunk vibes, and anything
-          that feels like it belongs in an ‘80s sci-fi movie. Always open to
-          cool projects and new collaborations—let’s make something awesome!
-        </p>
+        <div className="text-center lg:text-left">
+          <Name className="text-[10.5vw] sm:text-6xl" />
+          <p className="mt-2 text-neon-ice">Full stack and mobile developer</p>
+        </div>
+
+        <div className="cut-panel mt-6 p-6">
+          <h2
+            id="about-title"
+            className="mb-4 font-arcade text-base uppercase md:text-2xl"
+          >
+            <CrtText>About Me</CrtText>
+          </h2>
+          <p>
+            I&apos;m a full stack and mobile developer based in Istanbul with
+            five years of professional experience. I build React Native apps and
+            enterprise dashboards, and I have written ArkTS for HarmonyOS. At
+            Lemoon Creative I led a team of five developers on the official
+            Jaguar/Land Rover app. I&apos;m studying Japanese and want to work
+            in Tokyo.
+          </p>
+          <p className="mt-4">
+            Outside work I play guitar, go to the gym, collect vinyl, and play
+            video games and trading card games.
+          </p>
+          <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6">
+            <dt className="text-neon-gold">Education</dt>
+            <dd>BSc Computer Engineering, Haliç University</dd>
+            <dt className="text-neon-gold">Certificate</dt>
+            <dd>
+              <a
+                href="https://www.coursera.org/account/accomplishments/verify/7LFSM5HF6YZU"
+                className="underline underline-offset-4 hover:text-neon-ice"
+              >
+                Introduction to C# Programming and Unity
+              </a>{" "}
+              (Coursera, January 2022)
+            </dd>
+            <dt className="text-neon-gold">Turkish</dt>
+            <dd>Native</dd>
+            <dt className="text-neon-gold">English</dt>
+            <dd>C1 (TOEFL iBT, March 2026)</dd>
+            <dt className="text-neon-gold">Japanese</dt>
+            <dd>Intermediate, studying for JLPT N3</dd>
+          </dl>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

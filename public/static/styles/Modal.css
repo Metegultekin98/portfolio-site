@@ -1,80 +1,204 @@
-.modal-animation-wrapper {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    height: 100%;
-    z-index: 11;
-    opacity: 0;
-    animation-fill-mode: forwards;
+.modal {
+  width: min(46rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
 }
 
-.modal-animation-wrapper.open {
-    animation-name: modal-open;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    background-color: rgba(46, 33, 87, 0.8);
-    animation-duration: 1000ms;
+.modal[open] {
+  animation: modal-open 500ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
-.modal-left-curtain, .modal-right-curtain {
-    animation-fill-mode: forwards;
+.modal.closing {
+  animation: modal-close 400ms cubic-bezier(0.4, 0, 0.2, 1) 250ms both;
 }
 
-.modal-left-curtain.open, .modal-right-curtain.open {
-    animation-name: curtain-open;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    animation-duration: 1000ms;
-    animation-delay: 750ms;
-    pointer-events: auto;
+.modal::backdrop {
+  background-color: rgba(15, 2, 9, 0.75);
+  animation: backdrop-open 500ms both;
 }
 
-.modal-animation-wrapper.close {
-    animation: modal-close 0.3s ease forwards;
+.modal.closing::backdrop {
+  animation: backdrop-close 400ms 250ms both;
+}
+
+html:has(.modal[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.modal-panel {
+  --notch: 2.75rem;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  max-height: min(40rem, calc(100dvh - 3rem));
+}
+
+.modal-panel::before,
+.modal-panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--notch) * 2 + var(--shift)) 0,
+    calc(100% - var(--notch) + var(--shift)) var(--notch),
+    100% var(--notch),
+    100% 100%,
+    0 100%
+  );
+}
+
+.modal-panel::before {
+  --shift: 0px;
+  inset: 0;
+  background-color: theme("colors.curtain");
+}
+
+.modal-panel::after {
+  --shift: 1.17px;
+  inset: 2px;
+  background-color: theme("colors.panel");
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-left: 1.25rem;
+}
+
+.modal-header h3 {
+  padding: 1rem 1.75rem 0 0;
+}
+
+.modal-close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 2.25rem;
+}
+
+.modal-close:focus-visible,
+.modal-content:focus-visible {
+  outline-offset: -4px;
+}
+
+.modal-content {
+  overflow-y: auto;
+  padding: 0.75rem 1.25rem 2rem;
+  mask-image: linear-gradient(to top, transparent 2px, #000 2rem);
+}
+
+.modal-curtain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--notch) * 2) 0,
+    calc(100% - var(--notch)) var(--notch),
+    100% var(--notch),
+    100% 100%,
+    0 100%
+  );
+}
+
+.modal-curtain::before,
+.modal-curtain::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background-color: theme("colors.curtain");
+  animation: curtain-open 500ms cubic-bezier(0.4, 0, 0.2, 1) 400ms both;
+}
+
+.modal-curtain::before {
+  left: 0;
+  transform-origin: left;
+}
+
+.modal-curtain::after {
+  right: 0;
+  transform-origin: right;
+}
+
+.closing .modal-curtain::before,
+.closing .modal-curtain::after {
+  animation: curtain-close 250ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 @keyframes modal-open {
-    0% {
-        position: absolute;
-        z-index: 11;
-        width: 100%;
-        height: 100%;
-        opacity: 0;
-        background-color: rgba(46, 33, 87, 0);
-    }
-    50% {
-        position: fixed;
-        z-index: 30;
-        width: 10vh;
-        height: 10vh;
-        opacity: 0;
-        background-color: rgba(46, 33, 87, 0.8);
-    }
-    75% {
-        position: fixed;
-        z-index: 30;
-        width: 10vh;
-        height: 50vh;
-        opacity: 100;
-        background-color: rgba(46, 33, 87, 0.8);
-    }
-    100% {
-        position: fixed;
-        z-index: 30;
-        width: 50vw;
-        height: 50vh;
-        opacity: 100;
-        background-color: rgba(46, 33, 87, 0.8);
-    }
+  0% {
+    transform: scale(0.01, 0);
+  }
+  50% {
+    transform: scale(0.01, 1);
+  }
+}
+
+@keyframes modal-close {
+  50% {
+    transform: scale(0.01, 1);
+  }
+  100% {
+    transform: scale(0.01, 0);
+  }
+}
+
+@keyframes backdrop-open {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes backdrop-close {
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes curtain-open {
-    0% {
-       width: 50%;
-        pointer-events: auto;
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes curtain-close {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal.closing,
+  .modal.closing::backdrop {
+    animation-delay: 0s;
+  }
+
+  .modal-curtain {
+    display: none;
+  }
+
+  @keyframes modal-open {
+    from {
+      opacity: 0;
     }
-    100% {
-        width: 0;
-        pointer-events: none;
+  }
+
+  @keyframes modal-close {
+    to {
+      opacity: 0;
     }
+  }
 }

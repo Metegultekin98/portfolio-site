@@ -1,94 +1,75 @@
-import { ReactElement, useCallback, useState } from "react";
-// import Particles from "react-particles";
-// import type { Container, Engine } from "tsparticles-engine";
-// import { loadFull } from "tsparticles";
-// import { particleOptions } from "../options/particles";
-import { IoPlaySharp, IoPauseSharp } from "react-icons/io5";
-import { motion } from "framer-motion";
-import { MdOutlineKeyboardReturn } from "react-icons/md";
+import { ReactElement, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/router";
+import { motion, MotionConfig } from "framer-motion";
+import { IoPauseSharp, IoPlaySharp } from "react-icons/io5";
+import { MdOutlineKeyboardReturn } from "react-icons/md";
+import { SectionLink } from "../interfaces/ISectionLink";
+import SectionNav from "./SectionNav";
+import Synthwave from "./Synthwave";
 
-interface NextComponent {
+interface LayoutProps {
   children?: ReactElement;
+  sections?: SectionLink[];
 }
 
-export default function Layout({ children }: NextComponent) {
-  // const particlesInit = useCallback(async (engine: Engine) => {
-  //   console.log(engine);
-  //   await loadFull(engine);
-  // }, []);
+const variants = {
+  hidden: { opacity: 0, x: -200 },
+  enter: { opacity: 1, x: 0 },
+};
 
-  // const particlesLoaded = useCallback(
-  //   async (container: Container | undefined) => {
-  //     await console.log(container);
-  //   },
-  //   []
-  // );
-
-  const variants = {
-    hidden: { opacity: 0, x: -200, y: 0 },
-    enter: { opacity: 1, x: 0, y: 0 },
-    exit: { opacity: 0, x: 0, y: -100 },
-  };
-
-  const [playButton, setPlayButton] = useState("PAUSE");
-  const router = useRouter();
-
-  const bgToggle = () => {
-    const animation = document.querySelector(
-      ".synthwave-effect",
-    ) as HTMLElement;
-    const running = animation.style.animationPlayState || "running";
-    animation.style.animationPlayState =
-      running === "running" ? "paused" : "running";
-    running === "running" ? setPlayButton("PLAY") : setPlayButton("PAUSE");
-  };
+export default function Layout({ children, sections }: LayoutProps) {
+  const { pathname } = useRouter();
+  const [isPaused, setIsPaused] = useState(false);
+  const isLanding = pathname === "/";
 
   return (
-    <div className="layout-container h-screen w-screen position-relative text-white overflow-hidden">
-      {/* <Particles
-        id="tsparticles"
-        init={particlesInit}
-        loaded={particlesLoaded}
-        options={particleOptions}
-      /> */}
-      <button
-        type="button"
-        onClick={bgToggle}
-        className="tv-playback flex items-center absolute left-4 top-4 text-4xl"
+    <div
+      className={`layout-container overflow-x-clip text-xl leading-snug text-white [font-variant-ligatures:none] md:text-2xl md:leading-snug ${isPaused ? "is-paused" : ""}`}
+    >
+      <Synthwave hasHorizon={isLanding} />
+
+      <header
+        className={`fixed inset-x-0 top-0 z-30 grid h-16 grid-cols-[1fr_auto_1fr] items-center px-4 ${sections ? "header-fade" : ""}`}
       >
-        {playButton}
-        {playButton === "PLAY" ? (
-          <IoPlaySharp color="white" className="translate-y-[0.0625rem]" />
-        ) : (
-          <IoPauseSharp color="white" className="translate-y-[0.0625rem]" />
+        <button
+          type="button"
+          onClick={() => setIsPaused(!isPaused)}
+          aria-label={`${isPaused ? "Play" : "Pause"} background animation`}
+          className="flex items-center justify-self-start font-osd text-2xl motion-reduce:invisible md:text-4xl"
+        >
+          {isPaused ? "PLAY" : "PAUSE"}
+          {isPaused ? (
+            <IoPlaySharp aria-hidden="true" />
+          ) : (
+            <IoPauseSharp aria-hidden="true" />
+          )}
+        </button>
+
+        {sections && <SectionNav sections={sections} />}
+
+        {!isLanding && (
+          <Link
+            href="/"
+            aria-label="Back to the start page"
+            className="col-start-3 justify-self-end text-3xl md:text-4xl"
+          >
+            <MdOutlineKeyboardReturn aria-hidden="true" />
+          </Link>
         )}
-      </button>
+      </header>
 
-      <button
-        type="button"
-        onClick={() => router.back()}
-        className="tv-playback flex items-center absolute right-4 top-4 text-4xl"
-      >
-        <MdOutlineKeyboardReturn />
-      </button>
-
-      <div className="synthwave position-absolute">
-        <div className="synthwave-effect w-100 h-100" />
-      </div>
-
-      <motion.main
-        initial="hidden"
-        animate="enter"
-        exit="exit"
-        variants={variants}
-        transition={{ type: "linear" }}
-        className="px-40 py-6 h-screen overflow-y-auto"
-      >
-        {children}
-      </motion.main>
-
-      <footer></footer>
+      <MotionConfig reducedMotion="user">
+        <motion.main
+          key={pathname}
+          initial="hidden"
+          animate="enter"
+          variants={variants}
+          transition={{ ease: "linear" }}
+        >
+          {children}
+        </motion.main>
+      </MotionConfig>
     </div>
   );
 }

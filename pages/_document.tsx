@@ -1,11 +1,10 @@
 import { Html, Head, Main, NextScript } from "next/document";
-import SiteHead from "../components/SiteHead";
 
 export default function Document() {
   return (
-    <Html>
+    <Html lang="en" data-scroll-behavior="smooth">
       <Head>
-        <SiteHead />
+        <link rel="icon" type="image/png" href="/images/favicon.png" />
       </Head>
       <body>
         <Main />

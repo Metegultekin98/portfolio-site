@@ -1,23 +1,13 @@
-import { fonts } from "../options/fonts";
-import GoogleFont from "../components/GoogleFont";
-import { useEffect } from "react";
+import Head from "next/head";
 
 export default function SiteHead() {
   return (
-    <>
-      {/* {fonts.map((font, key) => {
-        return <GoogleFont key={key} fontFamily={font} />;
-      })} */}
-
-      <title>Mete Gultekin</title>
-      <meta name="description" content="Portfolio site made by Mete Gültekin" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <link
-        rel="icon"
-        type="image/png"
-        sizes="32x32"
-        href="/images/favicon.png"
+    <Head>
+      <title>Mete Gültekin | Full Stack and Mobile Developer</title>
+      <meta
+        name="description"
+        content="Mete Gültekin is a full stack and mobile developer based in Istanbul. He builds React Native apps and enterprise dashboards, and is open to relocating to Tokyo."
       />
-    </>
+    </Head>
   );
 }

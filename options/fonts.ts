@@ -1,5 +1,33 @@
-export const fonts = [
-    "VT323",
-    "Roboto+Mono:wght@100;200;300;400;500;600;700",
-    "Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
-]
+import { Nunito, Press_Start_2P, VT323 } from "next/font/google";
+import localFont from "next/font/local";
+
+const osd = localFont({
+  src: "../public/static/fonts/VCR_OSD_MONO_1.001.ttf",
+  variable: "--font-osd",
+});
+
+const outrun = localFont({
+  src: "../public/static/fonts/Outrun_future_Bold.otf",
+  variable: "--font-outrun",
+});
+
+const arcade = Press_Start_2P({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-arcade",
+});
+
+const terminal = VT323({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-terminal",
+});
+
+const neon = Nunito({
+  subsets: ["latin"],
+  variable: "--font-neon",
+});
+
+export const fontVariables = [arcade, osd, outrun, terminal, neon]
+  .map((font) => font.variable)
+  .join(" ");

@@ -1,34 +1,42 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Portfolio
 
-## Getting Started
+My portfolio site, with an 80s synthwave look: a neon grid, a striped sun, scanlines and pixel fonts.
 
-First, run the development server:
+![Landing page with my name over a striped sun and a pink neon grid](.github/preview.jpg)
+
+## Stack
+
+Next.js 16 with the Pages Router, React 18, TypeScript, Tailwind CSS and Framer Motion. Every page is static, so there is no backend.
+
+## Running it
+
+You need Node.js 20.9 or newer and Yarn 1.
 
 ```bash
-npm run dev
-# or
+yarn install
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site is then at http://localhost:3000. Use `yarn build` and `yarn start` for a production build, and `yarn lint` for ESLint.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+- `options/` holds most of the content: clients, experience, projects, skills and contact links.
+- `components/sections/` has one component for each section of `/home`.
+- `components/Synthwave.tsx` and `public/static/styles/layout_bg.css` draw the sky, the sun, the grid and the scanlines.
+- `components/Modal/` is the window that opens from an experience card.
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+## How some of it works
 
-## Learn More
+- The modal is a native `<dialog>`, so the browser handles focus and the Escape key. It closes when its curtain animation ends.
+- The jitter on the headings moves two coloured copies of the text with `transform`. My first version animated `text-shadow`, which repainted the text on every frame.
+- One CSS variable, `--horizon`, moves the sky and the grid together when you go from the landing page to `/home`.
+- PAUSE stops the background animation. If your system asks for reduced motion, it never starts.
 
-To learn more about Next.js, take a look at the following resources:
+## Fonts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- Headings: Press Start 2P, from Google Fonts
+- Text: VT323, from Google Fonts
+- Client names and buttons: Nunito, from Google Fonts
+- Menu: VCR OSD Mono by Riciery Leal
+- My name: Outrun Future by Andeh Pinkard, free for personal use only

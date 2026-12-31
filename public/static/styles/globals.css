@@ -2,70 +2,109 @@
 @tailwind components;
 @tailwind utilities;
 
-
-@font-face {
-  font-family: 'VCR OSD';
-  src: url('../fonts/VCR_OSD_MONO_1.001.ttf');
-}
-
-@font-face {
-  font-family: 'Joystix';
-  src: url('../fonts/joystix_monospace.ttf');
-}
-
-@font-face {
-  font-family: 'Outrun Future';
-  src: url('../fonts/Outrun_future.otf');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Outrun Future';
-  src: url('../fonts/Outrun_future_Bold.otf');
-  font-weight: bold;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Outrun Future';
-  src: url('../fonts/Outrun_future_Bold_Italic.otf');
-  font-weight: bold;
-  font-style: italic;
-}
-
-html,
-body {
-  padding: 0;
-  margin: 0;
-  font-family: 'Joystix';
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.flex-center{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   html {
     color-scheme: dark;
+    background-color: theme("colors.void");
   }
-  body {
-    color: white;
-    background: black;
+
+  :focus-visible {
+    outline: 3px solid theme("colors.neon.gold");
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
-.tv-playback{
-  font-family: 'VCR OSD';
+@layer components {
+  .cut-panel {
+    --cut: 1.75rem;
+    --line: theme("colors.curtain");
+    position: relative;
+    isolation: isolate;
+  }
+
+  .cut-panel::before,
+  .cut-panel::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--corner)) 0,
+      100% var(--corner),
+      100% 100%,
+      0 100%
+    );
+  }
+
+  .cut-panel::before {
+    --corner: var(--cut);
+    inset: 0;
+    background-color: var(--line);
+    transition: background-color 200ms;
+  }
+
+  .cut-panel::after {
+    --corner: calc(var(--cut) - 1.17px);
+    inset: 2px;
+    background-color: theme("colors.panel");
+  }
+
+  .cut-panel-neon {
+    --line: theme("colors.neon.cyan");
+    transition: filter 200ms;
+  }
+
+  .cut-panel-neon:hover,
+  .cut-panel-neon:focus-visible {
+    --line: theme("colors.neon.ice");
+    filter: drop-shadow(0 0 0.75rem rgba(22, 182, 212, 0.75));
+  }
+
+  .neon-sign {
+    --glow: theme("colors.neon.pink");
+    color: theme("colors.neon.blush");
+    font-family: theme("fontFamily.neon");
+  }
+
+  .neon-sign:nth-child(even) {
+    --glow: theme("colors.neon.cyan");
+    color: theme("colors.neon.ice");
+  }
+
+  .neon-sign dt {
+    text-shadow:
+      0 0 10px var(--glow),
+      0 0 20px var(--glow),
+      0 0 40px var(--glow);
+  }
+
+  .neon-button {
+    --glow-text:
+      0 0 10px #f205ae, 0 0 20px #f205ae, 0 0 40px #f205ae, 0 0 80px #f205ae;
+    --glow-box:
+      inset 0 0 10px rgba(113, 213, 255, 0.5),
+      inset 0 0 20px rgba(113, 213, 255, 0.5),
+      0 0 10px rgba(113, 213, 255, 0.3), 0 0 20px rgba(113, 213, 255, 0.3),
+      0 0 40px rgba(113, 213, 255, 0.3), 0 0 80px rgba(113, 213, 255, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 3px solid theme("colors.neon.cyan");
+    border-radius: theme("borderRadius.lg");
+    color: theme("colors.neon.blush");
+    font-family: theme("fontFamily.neon");
+    text-shadow: var(--glow-text);
+    box-shadow: var(--glow-box);
+    transition: background-color 200ms;
+  }
+
+  .neon-button:hover {
+    background-color: rgba(22, 182, 212, 0.2);
+  }
 }
