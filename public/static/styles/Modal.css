@@ -1,26 +1,32 @@
 .modal-animation-wrapper {
     position: absolute;
-    top: 0;
-    left: 0;
-    transform: translate(0, 0);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: 100%;
     height: 100%;
     z-index: 11;
+    opacity: 0;
+    animation-fill-mode: forwards;
 }
 
 .modal-animation-wrapper.open {
     animation-name: modal-open;
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    animation-duration: 600ms;
+    background-color: rgba(46, 33, 87, 0.8);
+    animation-duration: 1000ms;
+}
+
+.modal-left-curtain, .modal-right-curtain {
     animation-fill-mode: forwards;
 }
 
 .modal-left-curtain.open, .modal-right-curtain.open {
-    animation-name: modal-open;
+    animation-name: curtain-open;
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    animation-duration: 300ms;
-    animation-delay: 300ms;
-    animation-fill-mode: forwards;
+    animation-duration: 1000ms;
+    animation-delay: 750ms;
+    pointer-events: auto;
 }
 
 .modal-animation-wrapper.close {
@@ -33,40 +39,42 @@
         z-index: 11;
         width: 100%;
         height: 100%;
-        top: 0;
-        left: 0;
-        transform: translate(0, 0);
-        background-color: rgba(0, 0, 0, 0);
+        opacity: 0;
+        background-color: rgba(46, 33, 87, 0);
     }
     50% {
         position: fixed;
         z-index: 30;
         width: 10vh;
         height: 10vh;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        background-color: rgba(0, 0, 0, 1);
+        opacity: 0;
+        background-color: rgba(46, 33, 87, 0.8);
     }
     75% {
         position: fixed;
         z-index: 30;
         width: 10vh;
         height: 50vh;
+        opacity: 100;
+        background-color: rgba(46, 33, 87, 0.8);
     }
     100% {
         position: fixed;
         z-index: 30;
         width: 50vw;
         height: 50vh;
+        opacity: 100;
+        background-color: rgba(46, 33, 87, 0.8);
     }
 }
 
 @keyframes curtain-open {
     0% {
        width: 50%;
+        pointer-events: auto;
     }
     100% {
         width: 0;
+        pointer-events: none;
     }
 }

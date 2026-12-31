@@ -24,10 +24,10 @@ const Landing: NextPageWithLayout = () => {
         </p>
       </div>
       <div
-        className={`${styles.neonSign} text-base md:text-3xl mt-12 md:mt-20 flex justify-center`}
+        className={`${styles.neonSign} text-base md:text-3xl mt-12 md:mt-20 flex justify-center `}
       >
         <Link href="/home">
-          <div className={`${styles.neonBtn} relative p-2 md:p-5 cursor-pointer`}>
+          <div className={`${styles.neonBtn} relative p-2 md:p-5 cursor-pointer rounded-lg`}>
             <span>MEET HIM</span>
           </div>
         </Link>

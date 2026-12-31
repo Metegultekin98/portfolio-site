@@ -5,6 +5,8 @@ import { ReactElement, useCallback, useState } from "react";
 // import { particleOptions } from "../options/particles";
 import { IoPlaySharp, IoPauseSharp } from "react-icons/io5";
 import { motion } from "framer-motion";
+import { MdOutlineKeyboardReturn } from "react-icons/md";
+import { useRouter } from "next/router";
 
 interface NextComponent {
   children?: ReactElement;
@@ -30,10 +32,11 @@ export default function Layout({ children }: NextComponent) {
   };
 
   const [playButton, setPlayButton] = useState("PAUSE");
+  const router = useRouter();
 
   const bgToggle = () => {
     const animation = document.querySelector(
-      ".synthwave-effect"
+      ".synthwave-effect",
     ) as HTMLElement;
     const running = animation.style.animationPlayState || "running";
     animation.style.animationPlayState =
@@ -42,7 +45,7 @@ export default function Layout({ children }: NextComponent) {
   };
 
   return (
-    <div className="layout-container h-screen w-screen position-relative text-white">
+    <div className="layout-container h-screen w-screen position-relative text-white overflow-hidden">
       {/* <Particles
         id="tsparticles"
         init={particlesInit}
@@ -56,14 +59,22 @@ export default function Layout({ children }: NextComponent) {
       >
         {playButton}
         {playButton === "PLAY" ? (
-          <IoPlaySharp color="white" />
+          <IoPlaySharp color="white" className="translate-y-[0.0625rem]" />
         ) : (
-          <IoPauseSharp color="white" />
+          <IoPauseSharp color="white" className="translate-y-[0.0625rem]" />
         )}
       </button>
 
+      <button
+        type="button"
+        onClick={() => router.back()}
+        className="tv-playback flex items-center absolute right-4 top-4 text-4xl"
+      >
+        <MdOutlineKeyboardReturn />
+      </button>
+
       <div className="synthwave position-absolute">
-        <div className="synthwave-effect w-100 h-100"></div>
+        <div className="synthwave-effect w-100 h-100" />
       </div>
 
       <motion.main
@@ -72,6 +83,7 @@ export default function Layout({ children }: NextComponent) {
         exit="exit"
         variants={variants}
         transition={{ type: "linear" }}
+        className="px-40 py-6 h-screen overflow-y-auto"
       >
         {children}
       </motion.main>

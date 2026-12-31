@@ -1,8 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
-  optimizeFonts: true,
-}
+  allowedDevOrigins: ["local-origin.dev", "*.local-origin.dev", "192.168.0.15"],
+};
 
-module.exports = nextConfig
+module.exports = nextConfig;

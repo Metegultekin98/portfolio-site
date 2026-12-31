@@ -1,5 +1,6 @@
 import "../public/static/styles/globals.css";
 import "../public/static/styles/layout_bg.css";
+import "../public/static/styles/Modal.css";
 import type { AppProps } from "next/app";
 import { NextPageWithLayout } from "../types/page";
 
