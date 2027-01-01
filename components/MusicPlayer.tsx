@@ -18,10 +18,12 @@ function getStorage() {
 export interface Player {
   play: () => void;
   pause: () => void;
+  stop: () => void;
 }
 
 interface MusicPlayerProps {
   ref: Ref<Player>;
+  isOn: boolean;
   isPaused: boolean;
   onPauseChange: (isPaused: boolean) => void;
   hasMenuBelow: boolean;
@@ -29,6 +31,7 @@ interface MusicPlayerProps {
 
 export default function MusicPlayer({
   ref,
+  isOn,
   isPaused,
   onPauseChange,
   hasMenuBelow,
@@ -36,6 +39,7 @@ export default function MusicPlayer({
   const [status, setStatus] = useState<"loading" | "late" | "ready" | "failed">(
     "loading",
   );
+  const [attempt, setAttempt] = useState(0);
   const [volume, setVolume] = useState(
     () => Number(getStorage()?.getItem("volume")) || 50,
   );
@@ -61,21 +65,42 @@ export default function MusicPlayer({
   }
 
   useImperativeHandle(ref, () => ({
-    play: () => send("play"),
+    play: () => {
+      send("setVolume", volume);
+      send("play");
+    },
     pause: () => send("pause"),
+    stop: () => {
+      send("pause");
+      send("addEventListener", "playProgress");
+
+      if (volume === 0) setVolume(50);
+
+      if (status === "late" || status === "failed") {
+        setStatus("loading");
+        setAttempt(attempt + 1);
+      }
+    },
   }));
 
   useEffect(() => {
     function handleMessage({ origin, source, data }: MessageEvent) {
       if (origin !== host) return;
 
-      switch (JSON.parse(data).method) {
+      const { method } = JSON.parse(data);
+
+      if (!isOn && method === "play") send("pause");
+      if (!isOn && method !== "ready" && method !== "error") return;
+
+      switch (method) {
         case "ready":
           soundCloud.current = source as Window;
           events.forEach((event) => send("addEventListener", event));
           send("setVolume", volume);
 
-          if (isPaused) {
+          if (!isOn) {
+            send("seekTo", 0);
+          } else if (isPaused) {
             setStatus("ready");
           } else {
             send("play");
@@ -107,12 +132,12 @@ export default function MusicPlayer({
   });
 
   useEffect(() => {
-    if (status !== "loading") return;
+    if (!isOn || status !== "loading") return;
 
     const timer = setTimeout(() => setStatus("late"), 10000);
 
     return () => clearTimeout(timer);
-  }, [status]);
+  }, [isOn, status]);
 
   useEffect(() => {
     const audio = new Audio();
@@ -124,7 +149,7 @@ export default function MusicPlayer({
     <>
       <section
         aria-label="Music player"
-        className={`fixed right-4 z-30 flex h-11 max-w-[calc(100vw-2rem)] divide-x divide-neon-cyan/50 border border-neon-cyan bg-panel shadow-[0_0_12px_rgba(22,182,212,0.7)] motion-safe:animate-slide-up ${hasMenuBelow ? "bottom-16 md:bottom-4" : "bottom-4"}`}
+        className={`fixed right-4 z-30 flex h-11 max-w-[calc(100vw-2rem)] divide-x divide-neon-cyan/50 border border-neon-cyan bg-panel shadow-[0_0_12px_rgba(22,182,212,0.7)] ${isOn ? "motion-safe:animate-slide-up" : "invisible"} ${hasMenuBelow ? "bottom-16 md:bottom-4" : "bottom-4"}`}
       >
         <div
           className="w-[42px] shrink-0 bg-cover"
@@ -138,6 +163,7 @@ export default function MusicPlayer({
           )}
           {status !== "failed" && (
             <iframe
+              key={attempt}
               src={song}
               title="Nightcall by Kavinsky"
               allow="autoplay; encrypted-media"
@@ -161,7 +187,7 @@ export default function MusicPlayer({
         )}
       </section>
 
-      {canSetVolume && (
+      {isOn && canSetVolume && (
         <VolumeMeter ref={meter} volume={volume} hasMenuBelow={hasMenuBelow} />
       )}
     </>
