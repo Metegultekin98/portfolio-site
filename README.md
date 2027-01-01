@@ -1,6 +1,6 @@
 # Portfolio
 
-My portfolio site, with an 80s synthwave look: a neon grid, a striped sun, scanlines and pixel fonts.
+My portfolio site, with an 80s synthwave look: a neon grid, a striped sun, scanlines and pixel fonts. It is live at [metegultekin.dev](https://metegultekin.dev).
 
 ![Landing page with my name over a striped sun and a pink neon grid](.github/preview.jpg)
 
