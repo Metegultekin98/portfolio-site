@@ -4,4 +4,5 @@ export interface Project {
   summary: string;
   stack: string[];
   link?: string;
+  demo?: string;
 }

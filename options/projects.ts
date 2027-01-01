@@ -2,6 +2,29 @@ import { Project } from "../interfaces/IProject";
 
 export const projects: Project[] = [
   {
+    name: "Contacts API",
+    kind: "Take-home assignment, 2025",
+    summary:
+      "A REST API that stores people with their company and contact details. It also makes reports by location: each request goes into a RabbitMQ queue, and a background worker collects everyone at that location. It was my first project with RabbitMQ.",
+    stack: [
+      "C#",
+      "ASP.NET Core",
+      "Entity Framework Core",
+      "PostgreSQL",
+      "RabbitMQ",
+    ],
+    link: "https://github.com/Metegultekin98/ContactsAPI",
+  },
+  {
+    name: "Employee Management",
+    kind: "Take-home assignment, 2025",
+    summary:
+      "A web app for keeping employee records, in English and Turkish. You can search, add, edit and delete people, and see them as a table or as cards. It runs entirely in the browser, with no server.",
+    stack: ["JavaScript", "Lit", "Redux Toolkit", "Vaadin Router", "Vite"],
+    link: "https://github.com/Metegultekin98/employee-management-app",
+    demo: "https://metegultekin98.github.io/employee-management-app/",
+  },
+  {
     name: "Butler Bot",
     kind: "Graduation thesis, 2022",
     summary:
@@ -21,8 +44,16 @@ export const projects: Project[] = [
     name: "Dynamo API",
     kind: "Small personal project, 2023",
     summary:
-      "An early user API in Rust, built on the Rocket framework with DynamoDB as its database.",
+      "A user API in Rust, built on the Rocket framework with DynamoDB as its database. It can create, read, update and delete users.",
     stack: ["Rust", "Rocket", "DynamoDB", "Serde"],
     link: "https://github.com/Metegultekin98/dynamo_api",
+  },
+  {
+    name: "Subscription API",
+    kind: "Take-home assignment, 2026",
+    summary:
+      "A small Rails API for a video streaming service. Apple's webhooks activate and renew each subscription, and a cancelled user can keep watching until the paid period ends.",
+    stack: ["Ruby", "Rails", "PostgreSQL", "Minitest"],
+    link: "https://github.com/Metegultekin98/video_subscription_api",
   },
 ];

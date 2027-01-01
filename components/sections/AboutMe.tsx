@@ -1,5 +1,5 @@
 import Image from "next/image";
-import portrait from "../../public/images/me.png";
+import portrait from "../../public/images/me.jpg";
 import CrtText from "../CrtText";
 import Name from "../Name";
 
@@ -12,7 +12,7 @@ export default function AboutMe() {
     >
       <Image
         src={portrait}
-        alt="Neon illustration of Mete from behind, wearing a quilted jacket with a gold scorpion on the back"
+        alt="Photo of Mete from behind in pink and blue light, wearing a quilted jacket with a gold scorpion on the back"
         sizes="(min-width: 768px) 20rem, 14rem"
         placeholder="blur"
         preload
