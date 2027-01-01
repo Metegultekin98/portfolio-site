@@ -2,12 +2,18 @@ import Link from "next/link";
 import { ReactElement } from "react";
 import Layout from "../components/Layout";
 import Name from "../components/Name";
+import SiteHead from "../components/SiteHead";
 import styles from "../public/static/styles/Landing.module.css";
 import { NextPageWithLayout } from "../types/page";
 
 const Landing: NextPageWithLayout = () => {
   return (
     <div className={`${styles.landing} text-center`}>
+      <SiteHead
+        title="Mete Gültekin | Full Stack and Mobile Developer"
+        description="Mete Gültekin is a full stack and mobile developer in Istanbul, open to relocating to Tokyo. He builds React Native apps and enterprise dashboards."
+        path="/"
+      />
       <Name className={styles.name} />
       <div className="flex flex-col items-center">
         <p className="mt-3 md:mt-5 md:text-3xl">
