@@ -38,6 +38,7 @@ The site is then at http://localhost:3000. Use `yarn build` and `yarn start` for
 - If SoundCloud refuses the song or no sound arrives within ten seconds, the bar says NO SIGNAL and the rest of the site keeps working. On a slow connection the song can still come in later.
 - The volume buttons copy an old TV remote: every press moves one green bar, and holding a button keeps them moving. The meter disappears after three seconds, and the volume is remembered for the next visit. iPhones do not let a page set the volume, so the buttons are hidden there.
 - Safari on iOS 26 shows the page behind its own bars, unless it finds a fixed bar at that edge and can copy the colour. The scanlines are taller than the screen so that Safari looks past them and finds the header and the menu. `--status-bar` is the colour it copies for the strip behind the clock. Safari never draws fixed elements there, so on iOS the scanlines fade in just below the strip.
+- Vercel Web Analytics counts page views by country and page. It uses no cookies and does not tie a visit to a person.
 
 ## Fonts
 

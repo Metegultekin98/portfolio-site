@@ -1,6 +1,7 @@
 import "../public/static/styles/globals.css";
 import "../public/static/styles/layout_bg.css";
 import "../public/static/styles/Modal.css";
+import { Analytics } from "@vercel/analytics/next";
 import type { AppProps } from "next/app";
 import { fontVariables } from "../options/fonts";
 import { NextPageWithLayout } from "../types/page";
@@ -15,6 +16,7 @@ function MyApp({ Component, pageProps }: AppPropsWithLayout) {
   return (
     <div className={`${fontVariables} font-terminal`}>
       {getLayout(<Component {...pageProps} />)}
+      <Analytics />
     </div>
   );
 }
