@@ -1,7 +1,7 @@
 import { ReactElement, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { motion, MotionConfig } from "framer-motion";
+import { domAnimation, LazyMotion, m, MotionConfig } from "framer-motion";
 import { IoPauseSharp, IoPlaySharp } from "react-icons/io5";
 import { MdOutlineKeyboardReturn } from "react-icons/md";
 import { SectionLink } from "../interfaces/ISectionLink";
@@ -59,17 +59,19 @@ export default function Layout({ children, sections }: LayoutProps) {
         )}
       </header>
 
-      <MotionConfig reducedMotion="user">
-        <motion.main
-          key={pathname}
-          initial="hidden"
-          animate="enter"
-          variants={variants}
-          transition={{ ease: "linear" }}
-        >
-          {children}
-        </motion.main>
-      </MotionConfig>
+      <LazyMotion features={domAnimation}>
+        <MotionConfig reducedMotion="user">
+          <m.main
+            key={pathname}
+            initial="hidden"
+            animate="enter"
+            variants={variants}
+            transition={{ ease: "linear" }}
+          >
+            {children}
+          </m.main>
+        </MotionConfig>
+      </LazyMotion>
     </div>
   );
 }

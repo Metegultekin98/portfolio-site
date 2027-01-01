@@ -6,7 +6,7 @@ My portfolio site, with an 80s synthwave look: a neon grid, a striped sun, scanl
 
 ## Stack
 
-Next.js 16 with the Pages Router, React 18, TypeScript, Tailwind CSS and Framer Motion. Every page is static, so there is no backend.
+Next.js 16 with the Pages Router, React 19, TypeScript, Tailwind CSS and Framer Motion. Every page is static, so there is no backend.
 
 ## Running it
 
