@@ -36,16 +36,20 @@ export default function MusicPlayer({
   onPauseChange,
   hasMenuBelow,
 }: MusicPlayerProps) {
-  const [status, setStatus] = useState<"loading" | "late" | "ready" | "failed">(
-    "loading",
-  );
+  const [status, setStatus] = useState<
+    "loading" | "late" | "silent" | "ready" | "failed"
+  >("loading");
   const [attempt, setAttempt] = useState(0);
   const [volume, setVolume] = useState(
     () => Number(getStorage()?.getItem("volume")) || 50,
   );
   const [canSetVolume, setCanSetVolume] = useState(false);
   const soundCloud = useRef<Window>(null);
+  const isPlaying = useRef(false);
+  const hasPlayed = useRef(false);
   const meter = useRef<HTMLDivElement>(null);
+  const hint = useRef<HTMLParagraphElement>(null);
+  const isPlayerShown = status === "ready" || status === "silent";
 
   function send(method: string, value?: string | number) {
     soundCloud.current?.postMessage(JSON.stringify({ method, value }), host);
@@ -53,6 +57,7 @@ export default function MusicPlayer({
 
   function showMeter() {
     meter.current?.animate({ opacity: [1, 1] }, 3000);
+    hint.current?.animate({ opacity: [0, 0] }, 3000);
   }
 
   function changeVolume(amount: number) {
@@ -66,6 +71,8 @@ export default function MusicPlayer({
 
   useImperativeHandle(ref, () => ({
     play: () => {
+      if (status === "silent") setStatus("loading");
+
       send("setVolume", volume);
       send("play");
     },
@@ -95,28 +102,39 @@ export default function MusicPlayer({
       switch (method) {
         case "ready":
           soundCloud.current = source as Window;
+          hasPlayed.current = false;
           events.forEach((event) => send("addEventListener", event));
           send("setVolume", volume);
 
           if (!isOn) {
             send("seekTo", 0);
           } else if (isPaused) {
-            setStatus("ready");
+            setStatus("silent");
           } else {
             send("play");
           }
           break;
         case "play":
-          onPauseChange(false);
+          isPlaying.current = true;
+          if (hasPlayed.current) onPauseChange(false);
           break;
         case "playProgress":
+          if (!isPlaying.current) break;
+
+          hasPlayed.current = true;
           send("removeEventListener", "playProgress");
           setStatus("ready");
+          onPauseChange(false);
           showMeter();
           break;
         case "pause":
-          onPauseChange(true);
-          if (status === "loading") setStatus("ready");
+          isPlaying.current = false;
+
+          if (hasPlayed.current) {
+            onPauseChange(true);
+          } else {
+            setStatus("silent");
+          }
           break;
         case "finish":
           send("play");
@@ -156,9 +174,18 @@ export default function MusicPlayer({
           style={{ backgroundImage: `url(${cover})` }}
         />
         <div className="flex w-56 min-w-0 items-center px-2.5">
-          {status !== "ready" && (
+          {!isPlayerShown && (
             <p role="status" className="absolute font-osd text-base">
               {status === "loading" ? "LOADING..." : "NO SIGNAL"}
+            </p>
+          )}
+          {status === "silent" && (
+            <p
+              ref={hint}
+              role="status"
+              className="pointer-events-none absolute bottom-full mb-2 whitespace-nowrap font-osd text-xl leading-none text-neon-green drop-shadow-outline"
+            >
+              <span aria-hidden="true">▼</span> PRESS PLAY
             </p>
           )}
           {status !== "failed" && (
@@ -167,7 +194,7 @@ export default function MusicPlayer({
               src={song}
               title="Nightcall by Kavinsky"
               allow="autoplay; encrypted-media"
-              className={`h-5 w-full [color-scheme:light] ${status === "ready" ? "" : "invisible"}`}
+              className={`h-5 w-full [color-scheme:light] ${isPlayerShown ? "" : "invisible"}`}
             />
           )}
         </div>

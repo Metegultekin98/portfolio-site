@@ -146,6 +146,22 @@
   mask-image: linear-gradient(#000 70%, transparent);
 }
 
+@supports (-webkit-touch-callout: none) {
+  .crt-screen::before {
+    mask-image: linear-gradient(transparent 100px, #000 130px);
+  }
+
+  .crt-screen::after {
+    background: linear-gradient(transparent 100px, rgba(18, 16, 16, 0.1) 130px);
+  }
+
+  .header-fade {
+    background-image:
+      linear-gradient(var(--status-bar), transparent 30px),
+      linear-gradient(#e03168, #ce1173 9vh);
+  }
+}
+
 .title-shadow {
   line-height: 1.1;
   filter: drop-shadow(0 0.03em 0 #ffc2fd) drop-shadow(0 0.04em 0 #930075)
