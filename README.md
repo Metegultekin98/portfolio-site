@@ -31,12 +31,15 @@ The site is then at http://localhost:3000. Use `yarn build` and `yarn start` for
 - The modal is a native `<dialog>`, so the browser handles focus and the Escape key. It closes when its curtain animation ends.
 - The jitter on the headings moves two coloured copies of the text with `transform`. My first version animated `text-shadow`, which repainted the text on every frame.
 - One CSS variable, `--horizon`, moves the sky and the grid together when you go from the landing page to `/home`.
-- PAUSE stops the background animation. If your system asks for reduced motion, it never starts.
+- PAUSE stops the background animation, and the song if it is on. Play and pause in the player do the same, because the page and the player send each other messages. If your system asks for reduced motion, the animation never starts.
+- The speaker button plays Nightcall by Kavinsky in the official SoundCloud player, so there is no music file in this repo. Nothing loads from SoundCloud before you press it, and the song keeps playing when you change pages.
+- If SoundCloud refuses the song or no sound arrives within ten seconds, the bar says NO SIGNAL and the rest of the site keeps working. On a slow connection the song can still come in later.
+- The volume buttons copy an old TV remote: every press moves one green bar, and holding a button keeps them moving. The meter disappears after three seconds, and the volume is remembered for the next visit. iPhones do not let a page set the volume, so the buttons are hidden there.
 
 ## Fonts
 
 - Headings: Press Start 2P, from Google Fonts
 - Text: VT323, from Google Fonts
 - Client names and buttons: Nunito, from Google Fonts
-- Menu: VCR OSD Mono by Riciery Leal
-- My name: Outrun Future by Andeh Pinkard, free for personal use only
+- Menu and volume meter: VCR OSD Mono by Riciery Leal
+- My name: Outrun Future by Andeh Pinkard of Press Gang Studios, free for non-profit projects

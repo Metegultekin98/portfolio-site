@@ -23,6 +23,7 @@ module.exports = {
           pink: "#f205ae",
           blush: "#ffc2fd",
           gold: "#ffc043",
+          green: "#3dff5a",
         },
       },
       fontFamily: {
@@ -31,6 +32,22 @@ module.exports = {
         outrun: ["var(--font-outrun)", "sans-serif"],
         terminal: ["var(--font-terminal)", "monospace"],
         neon: ["var(--font-neon)", "sans-serif"],
+      },
+      dropShadow: {
+        outline: [
+          "2px 0 #0f0209",
+          "-2px 0 #0f0209",
+          "0 2px #0f0209",
+          "0 -2px #0f0209",
+        ],
+      },
+      keyframes: {
+        "slide-up": {
+          from: { opacity: "0", transform: "translateY(100%)" },
+        },
+      },
+      animation: {
+        "slide-up": "slide-up 300ms ease-out",
       },
     },
   },

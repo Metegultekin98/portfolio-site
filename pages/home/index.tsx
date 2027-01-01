@@ -1,5 +1,6 @@
 import Head from "next/head";
 import { ReactElement } from "react";
+import Credits from "../../components/Credits";
 import Layout from "../../components/Layout";
 import SiteHead from "../../components/SiteHead";
 import AboutMe from "../../components/sections/AboutMe";
@@ -13,7 +14,7 @@ import { NextPageWithLayout } from "../../types/page";
 
 const Home: NextPageWithLayout = () => {
   return (
-    <div className="container max-w-6xl pb-24">
+    <div className="container max-w-6xl pb-32 md:pb-24">
       <SiteHead
         title="Portfolio | Mete Gültekin"
         description="The experience and projects of Mete Gültekin, a full stack and mobile developer who works with React Native, React, Next.js and .NET."
@@ -30,6 +31,7 @@ const Home: NextPageWithLayout = () => {
       <Projects />
       <Skills />
       <Contact />
+      <Credits />
     </div>
   );
 };
