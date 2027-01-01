@@ -67,6 +67,15 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: "Small scale",
-    skills: ["Go", "Rust", "MongoDB", "Redis", "Docker"],
+    skills: [
+      "Go",
+      "Rust",
+      "Ruby on Rails",
+      "Lit",
+      "RabbitMQ",
+      "MongoDB",
+      "Redis",
+      "Docker",
+    ],
   },
 ];
