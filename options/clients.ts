@@ -7,31 +7,31 @@ export const clients: Client[] = [
   },
   {
     name: "Turkish Airlines",
-    work: "Internal employee management system",
+    work: "Internal systems, also for Turkish Technic",
   },
   {
     name: "Jaguar/Land Rover",
-    work: "Official mobile app, leading a team of five",
+    work: "Mobile apps for Turkey, leading a small team",
   },
   {
     name: "Ford Trucks",
-    work: "Web development",
+    work: "Page design",
   },
   {
     name: "Turkish Fuel Services",
-    work: "Backend services and dashboards",
+    work: "Internal dashboards with live data",
   },
   {
     name: "Zorlu Energy (ZES)",
-    work: "Backend services and dashboards",
+    work: "Frontend support in Angular",
   },
   {
     name: "VakıfBank",
-    work: "Web development",
+    work: "Web development support",
   },
   {
     name: "Ikas",
-    work: "Web development",
+    work: "E-commerce apps as a partner agency",
   },
   {
     name: "NebulaGTS",

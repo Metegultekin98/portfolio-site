@@ -26,7 +26,7 @@ export const projects: Project[] = [
   },
   {
     name: "Butler Bot",
-    kind: "Graduation thesis, 2022",
+    kind: "Graduation thesis, 2021",
     summary:
       "A Discord music bot that answers like a butler. It handles a song queue with loop, shuffle, skip and volume commands, and it can also play saved radio streams.",
     stack: ["Node.js", "discord.js", "DisTube", "FFmpeg"],
@@ -55,5 +55,12 @@ export const projects: Project[] = [
       "A small Rails API for a video streaming service. Apple's webhooks activate and renew each subscription, and a cancelled user can keep watching until the paid period ends.",
     stack: ["Ruby", "Rails", "PostgreSQL", "Minitest"],
     link: "https://github.com/Metegultekin98/video_subscription_api",
+  },
+  {
+    name: "Album Recommender",
+    kind: "Unfinished project with a friend, 2023 to 2024",
+    summary:
+      "A site to replace the spreadsheet where my friend and I rate albums, and to recommend new ones. I wrote the backend, which adds details from Spotify's API, and my friend wrote the recommendation algorithm. The Next.js frontend never got past the basics, and the code is private.",
+    stack: ["Python", "Django", "DynamoDB", "Next.js", "Spotify API"],
   },
 ];

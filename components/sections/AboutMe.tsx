@@ -35,13 +35,14 @@ export default function AboutMe() {
             I&apos;m a full stack and mobile developer based in Istanbul with
             five years of professional experience. I build React Native apps and
             enterprise dashboards, and I have written ArkTS for HarmonyOS. At
-            Lemoon Creative I led a team of five developers on the official
-            Jaguar/Land Rover app. I&apos;m studying Japanese and want to work
-            in Tokyo.
+            Lemoon Creative I led a small team on the official Land Rover app
+            for Turkey. Now I&apos;m rewriting a workforce management app on my
+            own. I&apos;m studying Japanese and want to work in Tokyo.
           </p>
           <p className="mt-4">
             Outside work I play guitar, go to the gym, collect vinyl, and play
-            video games and trading card games.
+            video games and trading card games. I&apos;m also making a 2D
+            roguelite in Unity with friends.
           </p>
           <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6">
             <dt className="text-neon-gold">Education</dt>
@@ -59,7 +60,7 @@ export default function AboutMe() {
             <dt className="text-neon-gold">Turkish</dt>
             <dd>Native</dd>
             <dt className="text-neon-gold">English</dt>
-            <dd>C1 (TOEFL iBT, March 2026)</dd>
+            <dd>C1 (TOEFL iBT 100/120, March 2026)</dd>
             <dt className="text-neon-gold">Japanese</dt>
             <dd>Intermediate, studying for JLPT N3</dd>
           </dl>

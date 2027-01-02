@@ -11,7 +11,10 @@ export default function Projects() {
     <Section id="projects" title="Projects">
       <ul className="grid gap-6 md:grid-cols-2">
         {projects.map(({ name, kind, summary, stack, link, demo }) => (
-          <li key={name} className="cut-panel flex flex-col items-start p-6">
+          <li
+            key={name}
+            className="cut-panel flex flex-col items-start p-6 md:last:odd:col-span-2"
+          >
             <p className="text-neon-gold">{kind}</p>
             <h3 className="mb-3 mt-1 font-arcade uppercase leading-normal">
               {name}
@@ -24,7 +27,7 @@ export default function Projects() {
                 </li>
               ))}
             </ul>
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 empty:hidden">
               {demo && (
                 <a href={demo} className={linkStyle}>
                   <IoPlaySharp className="shrink-0" aria-hidden="true" />

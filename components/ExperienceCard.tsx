@@ -45,7 +45,7 @@ export default function ExperienceCard({
     >
       <p className="text-neon-ice">{role}</p>
       <p className="text-neon-gold">{period}</p>
-      {work.map(({ title, highlights }) => (
+      {work.map(({ title, highlights, link }) => (
         <div key={title ?? company} className="mt-5">
           {title && <h4 className="mb-2 font-neon text-neon-blush">{title}</h4>}
           <ul className="list-[square] space-y-3 pl-5 marker:text-neon-pink">
@@ -53,6 +53,14 @@ export default function ExperienceCard({
               <li key={highlight}>{highlight}</li>
             ))}
           </ul>
+          {link && (
+            <a
+              href={link.href}
+              className="ml-5 mt-3 inline-block underline underline-offset-4 hover:text-neon-ice"
+            >
+              {link.label}
+            </a>
+          )}
         </div>
       ))}
     </Modal>

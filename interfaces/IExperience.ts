@@ -1,6 +1,10 @@
 export interface WorkGroup {
   title?: string;
   highlights: string[];
+  link?: {
+    label: string;
+    href: string;
+  };
 }
 
 export interface Experience {
